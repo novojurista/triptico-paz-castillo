@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Símbolos del Municipio Paz Castillo — Tríptico Interactivo</title>
+  <style>
+    :root {
+      --azul-inst: #0f3d68;
+      --azul-oscuro: #08233d;
+      --rojo-inst: #b81d24;
+      --verde-inst: #1e6b3a;
+      --dorado: #c59b27;
+      --papel: #ffffff;
+      --texto: #1f2937;
+      --texto-suave: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #dce4ee 0%, #bdcadb 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior */
+    .topbar {
+      width: 100%;
+      max-width: 1140px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      margin-bottom: 14px;
+      z-index: 20;
+    }
+
+    .topbar-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--azul-inst);
+    }
+
+    .topbar-sub {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: #e5e7eb;
+      color: var(--texto);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: var(--azul-inst);
+      color: #ffffff;
+    }
+
+    .btn-pdf {
+      background: var(--rojo-inst);
+      color: #ffffff;
+    }
+
+    .btn-pdf:hover {
+      background: #99161c;
+    }
+
+    /* Escenario 3D */
+    .stage {
+      width: 100%;
+      max-width: 1140px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      padding: 8px 0;
+    }
+
+    /* Vista Cerrada 3D en PC */
+    .closed-wrapper {
+      width: 380px;
+      min-height: 590px;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transform-style: preserve-3d;
+      box-shadow: -12px 18px 36px rgba(10, 28, 52, 0.32);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .closed-wrapper:hover {
+      transform: rotateY(-8deg) translateY(-4px);
+    }
+
+    /* Hoja desplegada de 3 paneles */
+    .trifold-sheet {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--papel);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(15, 35, 65, 0.24);
+      min-height: 590px;
+      transform-style: preserve-3d;
+      animation: unfold3D 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes unfold3D {
+      0% {
+        opacity: 0.2;
+        transform: rotateY(28deg) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    .panel {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-right: 1px dashed rgba(0, 0, 0, 0.14);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+    }
+
+    .panel:last-child {
+      border-right: none;
+    }
+
+    .panel:nth-child(2) {
+      box-shadow: inset 12px 0 18px -15px rgba(0,0,0,0.18),
+                  inset -12px 0 18px -15px rgba(0,0,0,0.18);
+    }
+
+    /* Barra tricolor */
+    .tricolor-bar {
+      height: 6px;
+      width: 100%;
+      display: flex;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .tricolor-bar span:nth-child(1) { flex: 1; background: var(--azul-inst); }
+    .tricolor-bar span:nth-child(2) { flex: 1; background: var(--rojo-inst); }
+    .tricolor-bar span:nth-child(3) { flex: 1; background: var(--verde-inst); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--azul-inst);
+      background: rgba(15, 61, 104, 0.09);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      color: var(--azul-inst);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.26rem;
+      color: var(--azul-inst);
+      margin-bottom: 2px;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--rojo-inst);
+      font-weight: 600;
+      margin-top: 1px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.89rem;
+      line-height: 1.52;
+      color: var(--texto);
+      margin-bottom: 10px;
+    }
+
+    /* Recuadros con fondo claro para Bandera y Escudo (estilo Himno) */
+    .symbol-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid var(--azul-inst);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+
+    .symbol-card p {
+      font-size: 0.85rem;
+      line-height: 1.46;
+      margin-bottom: 0;
+    }
+
+    .symbol-card ul.symbol-list {
+      margin-top: 0;
+    }
+
+    .symbol-card ul.symbol-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.symbol-list {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    ul.symbol-list li {
+      font-size: 0.84rem;
+      line-height: 1.42;
+      margin-bottom: 8px;
+      padding-left: 12px;
+      border-left: 3px solid var(--dorado);
+    }
+
+    /* Portada */
+    .cover-panel {
+      background: linear-gradient(160deg, var(--azul-inst) 0%, var(--azul-oscuro) 100%);
+      color: #ffffff;
+      text-align: center;
+      min-height: 590px;
+    }
+
+    .cover-panel h1 {
+      color: #ffffff;
+      font-size: 1.68rem;
+    }
+
+    .cover-panel .inst-header {
+      font-size: 0.74rem;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #dbeafe;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .emblem-placeholder {
+      width: 145px;
+      height: 145px;
+      margin: 12px auto;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .emblem-placeholder img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .concejal-photo {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--dorado);
+      margin: 8px auto;
+      display: block;
+      background: #e2e8f0;
+      font-size: 0.72rem;
+      color: #334155;
+    }
+
+    .cover-sub {
+      color: #fde68a;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .open-hint {
+      margin-top: 14px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Reproductor de Himno */
+    .audio-card {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--azul-inst);
+    }
+
+    .audio-card audio {
+      width: 100%;
+      height: 34px;
+      outline: none;
+    }
+
+    .anthem-lyrics {
+      font-size: 0.78rem;
+      line-height: 1.44;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid var(--azul-inst);
+      height: 215px;
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    .himno-credits-track {
+      will-change: transform;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .himno-credits-track p {
+      font-size: 0.78rem;
+      line-height: 1.42;
+      margin-bottom: 11px;
+      color: var(--texto);
+    }
+
+    .estrofa-marcador {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+      color: var(--rojo-inst);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      margin-right: 3px;
+    }
+
+    /* Contraportada */
+    .back-panel {
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .credit-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: left;
+    }
+
+    .credit-box p {
+      font-size: 0.82rem;
+      margin-bottom: 7px;
+    }
+
+    .motto {
+      font-weight: 700;
+      color: var(--azul-inst);
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .lema-concejo-social {
+      font-style: italic;
+      font-weight: 800;
+      color: var(--rojo-inst);
+      font-size: 1.32rem;
+      line-height: 1.2;
+      margin: 8px 0 10px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .history-grid-box {
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .history-grid-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0f3d68;
+      margin-bottom: 6px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .history-thumb {
+      width: 100%;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      cursor: zoom-in;
+    }
+
+    .panel-footer {
+      font-size: 0.72rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 7px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Navegación móvil */
+    .mobile-nav {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9ca3af;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      background: var(--azul-inst);
+      width: 22px;
+      border-radius: 6px;
+    }
+
+    /* Responsive: Modo Celular */
+    @media (max-width: 880px) {
+      .closed-wrapper {
+        display: none !important;
+      }
+
+      .trifold-sheet {
+        display: block !important;
+        max-width: 480px;
+        min-height: 530px;
+        animation: none;
+      }
+
+      .panel {
+        display: none !important;
+        min-height: 530px;
+        border-right: none;
+        box-shadow: none !important;
+      }
+
+      .panel.mobile-active {
+        display: flex !important;
+        animation: fadeIn 0.25s ease;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .desktop-only {
+        display: none !important;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.4; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Visor ampliado para fotos históricas */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 23, 61, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .photo-modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .photo-modal-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      background: #0f172a;
+      display: block;
+    }
+
+    .photo-modal-body {
+      padding: 16px 20px;
+      text-align: left;
+    }
+
+    .photo-modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--azul-inst);
+      margin-bottom: 6px;
+    }
+
+    .photo-modal-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--texto);
+      margin-bottom: 12px;
+    }
+
+    .photo-modal-close {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      background: var(--azul-inst);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .photo-modal-close:hover {
+      background: var(--azul-oscuro);
+    }
+
+    /* Modo Impresión / Exportar PDF tipo Word (2 páginas carta horizontal) */
+    @media print {
+      @page {
+        size: letter landscape;
+        margin: 0.4cm;
+      }
+
+      html, body {
+        width: 27.1cm !important;
+        height: auto !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .topbar, .mobile-nav, .open-hint, .audio-card, .closed-wrapper, .photo-modal, #sheet {
+        display: none !important;
+      }
+
+      .stage {
+        display: block !important;
+        width: 27.1cm !important;
+        max-width: 27.1cm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        perspective: none !important;
+      }
+
+      #printContainer {
+        display: block !important;
+        width: 27.1cm !important;
+      }
+
+      .print-page {
+        display: grid !important;
+        grid-template-columns: repeat(3, 9.03cm) !important;
+        width: 27.1cm !important;
+        max-width: 27.1cm !important;
+        height: 19.6cm !important;
+        max-height: 19.6cm !important;
+        margin: 0 !important;
+        border: 0.5pt solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        transform: none !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-page + .print-page {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      .print-page .panel {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        width: 9.03cm !important;
+        height: 19.6cm !important;
+        min-height: 0 !important;
+        max-height: 19.6cm !important;
+        padding: 0.42cm 0.4cm !important;
+        border-right: 0.5pt dashed #94a3b8 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .print-page .panel:not(.cover-panel) > div:first-child {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+      }
+
+      .print-page .panel:last-child {
+        border-right: none !important;
+      }
+
+      /* Portada intacta en impresión */
+      .print-page .cover-panel {
+        background: #0f3d68 !important;
+        color: #ffffff !important;
+        justify-content: space-between !important;
+      }
+
+      .print-page .cover-panel > div:first-child {
+        flex: 0 0 auto !important;
+      }
+
+      .print-page .cover-panel .inst-header {
+        font-size: 0.72rem !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .print-page .emblem-placeholder {
+        width: 132px !important;
+        height: 132px !important;
+        margin: 10px auto !important;
+      }
+
+      .print-page .cover-panel h1 {
+        font-size: 1.56rem !important;
+        margin-bottom: 5px !important;
+      }
+
+      .print-page .cover-sub {
+        font-size: 0.88rem !important;
+      }
+
+      .print-page .tag {
+        align-self: flex-start !important;
+        padding: 3px 10px !important;
+        font-size: 0.68rem !important;
+        margin-bottom: 5px !important;
+      }
+
+      .print-page .back-panel .tag {
+        align-self: center !important;
+      }
+
+      .print-page h2 {
+        font-size: 1.24rem !important;
+        line-height: 1.15 !important;
+        margin-bottom: 1px !important;
+      }
+
+      .print-page .subtitle {
+        font-size: 0.84rem !important;
+        line-height: 1.2 !important;
+        margin-top: 0 !important;
+        margin-bottom: 5px !important;
+      }
+
+      .print-page p {
+        font-size: 0.84rem !important;
+        line-height: 1.38 !important;
+        margin-bottom: 8px !important;
+      }
+
+      /* Tarjetas individuales con fondo claro en Bandera y Escudo al imprimir */
+      .print-page .symbol-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 3px solid var(--azul-inst) !important;
+        border-radius: 7px !important;
+        padding: 5px 8px !important;
+        margin: 3px 0 !important;
+      }
+
+      .print-page .symbol-card p {
+        font-size: 0.84rem !important;
+        line-height: 1.26 !important;
+        margin-bottom: 0 !important;
+      }
+
+      .print-page .symbol-card ul.symbol-list {
+        margin-top: 0 !important;
+      }
+
+      .print-page .symbol-card ul.symbol-list li {
+        font-size: 0.81rem !important;
+        line-height: 1.23 !important;
+        margin-bottom: 5px !important;
+      }
+
+      .print-page .symbol-card ul.symbol-list li:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .print-page ul.symbol-list {
+        margin-top: 4px !important;
+      }
+
+      .print-page ul.symbol-list li {
+        font-size: 0.82rem !important;
+        line-height: 1.32 !important;
+        margin-bottom: 8px !important;
+        padding-left: 11px !important;
+        border-left-width: 3px !important;
+      }
+
+      .print-page ul.symbol-list li:last-child {
+        margin-bottom: 2px !important;
+      }
+
+      .print-page .tricolor-bar {
+        height: 5px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .print-page .panel figure {
+        margin: 8px 0 !important;
+      }
+
+      .print-page .panel figure img {
+        max-height: 155px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+        margin: 0 auto !important;
+      }
+
+      .print-page .panel figure figcaption {
+        font-size: 0.72rem !important;
+        margin-top: 5px !important;
+      }
+
+      /* Bandera y Escudo ampliados en impresión */
+      .print-page .panel img[alt="Bandera Municipal"] {
+        max-height: 112px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 4px auto !important;
+        display: block !important;
+        border-radius: 6px !important;
+      }
+
+      .print-page .panel img[alt="Escudo Municipal de Paz Castillo"] {
+        width: 152px !important;
+        height: 152px !important;
+        max-height: 152px !important;
+        margin: 3px auto !important;
+      }
+
+      .print-page .concejal-photo {
+        width: 102px !important;
+        height: 102px !important;
+        border-width: 3.5px !important;
+      }
+
+      .print-page .concejo-logo-print {
+        width: 102px !important;
+        max-height: 92px !important;
+      }
+
+      .print-page .lema-concejo-social {
+        font-size: 1.15rem !important;
+        line-height: 1.2 !important;
+        margin: 5px 0 6px !important;
+      }
+
+      .print-page .credit-box {
+        padding: 7px 10px !important;
+        margin: 5px 0 !important;
+      }
+
+      .print-page .credit-box p {
+        font-size: 0.74rem !important;
+        line-height: 1.26 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .print-page .credit-box p:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .print-page .motto {
+        font-size: 0.78rem !important;
+        margin: 5px 0 !important;
+        line-height: 1.25 !important;
+      }
+
+      .print-page .history-grid-box {
+        margin-top: 4px !important;
+      }
+
+      .print-page .history-grid-title {
+        font-size: 0.7rem !important;
+        margin-bottom: 5px !important;
+      }
+
+      .print-page .history-grid {
+        gap: 6px !important;
+      }
+
+      .print-page .print-photo-item {
+        display: flex !important;
+        flex-direction: column !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px !important;
+        overflow: hidden !important;
+      }
+
+      .print-page .print-photo-item .history-thumb {
+        height: 44px !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      .print-page .print-photo-caption {
+        font-size: 0.56rem !important;
+        line-height: 1.15 !important;
+        font-weight: 600 !important;
+        color: #1f2937 !important;
+        padding: 2px 4px !important;
+        text-align: center !important;
+        background: #f1f5f9 !important;
+      }
+
+      .print-page .anthem-lyrics {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 3px solid var(--azul-inst) !important;
+        padding: 7px 9px !important;
+        margin-top: 6px !important;
+      }
+
+      .print-page .himno-credits-track {
+        transform: none !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      .print-page .himno-credits-track p {
+        font-size: 0.73rem !important;
+        line-height: 1.28 !important;
+        margin-bottom: 7px !important;
+      }
+
+      .print-page .himno-credits-track p:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      .print-page .estrofa-marcador {
+        font-size: 0.79rem !important;
+      }
+
+      .print-page .panel-footer {
+        padding-top: 4px !important;
+        margin-top: 6px !important;
+        font-size: 0.68rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de controles -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">Tríptico Interactivo • Municipio Paz Castillo</div>
+      <div class="topbar-sub">Comisión Permanente de Educación y Cultura</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn active desktop-only" id="btnClosed" onclick="setView('closed')">
+        📕 Cerrado (Portada)
+      </button>
+      <button class="btn desktop-only" id="btnInterior" onclick="setView('interior')">
+        📖 Abrir Interior
+      </button>
+      <button class="btn desktop-only" id="btnExterior" onclick="setView('exterior')">
+        🔄 Ver Exterior Completo
+      </button>
+      <button class="btn btn-pdf" onclick="printBrochure()">
+        🖨️ Imprimir / PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Vista Portada Cerrada (Solo PC) -->
+    <div class="closed-wrapper" id="closedWrapper" onclick="setView('interior')" title="Haz clic para abrir el tríptico">
+      <section class="panel cover-panel">
+        <div class="inst-header">
+          República Bolivariana de Venezuela<br>
+          Estado Bolivariano de Miranda<br>
+          <strong>Concejo Municipal de Paz Castillo</strong><br>
+          Comisión Permanente de Educación y Cultura
+        </div>
+
+        <div>
+          <div class="emblem-placeholder">
+            <img src="escudo.png" alt="Escudo Municipio Paz Castillo" onerror="tryNextExt(this, 'escudo')">
+          </div>
+
+          <h1>Símbolos del Municipio Paz Castillo</h1>
+          <div class="cover-sub">Identidad, historia y memoria de Santa Lucía del Tuy</div>
+          <div class="open-hint">Haz clic para abrir el tríptico ➔</div>
+        </div>
+
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <div style="font-size: 0.78rem; color: #cbd5e1;">
+            Santa Lucía del Tuy • 2026
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Hoja Desplegada (6 paneles) -->
+    <div class="trifold-sheet hidden" id="sheet">
+
+      <!-- CARA 1: PORTADA -->
+      <section class="panel cover-panel mobile-active" data-face="exterior" data-order-desktop="3" data-mobile-index="0">
+        <div class="inst-header">
+          República Bolivariana de Venezuela<br>
+          Estado Bolivariano de Miranda<br>
+          <strong>Concejo Municipal de Paz Castillo</strong><br>
+          Comisión Permanente de Educación y Cultura
+        </div>
+
+        <div>
+          <div class="emblem-placeholder">
+            <img src="escudo.png" alt="Escudo Municipio Paz Castillo" onerror="tryNextExt(this, 'escudo')">
+          </div>
+
+          <h1>Símbolos del Municipio Paz Castillo</h1>
+          <div class="cover-sub">Identidad, historia y memoria de Santa Lucía del Tuy</div>
+        </div>
+
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <div style="font-size: 0.78rem; color: #cbd5e1;">
+            Santa Lucía del Tuy • 2026
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA 2: SOLAPA INTERIOR -->
+      <section class="panel" data-face="exterior" data-order-desktop="1" data-mobile-index="1">
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <span class="tag">Presentación</span>
+          <h2>Nuestra identidad luciteña</h2>
+          <div class="subtitle">Patrimonio cívico y cultural</div>
+          <p>
+            Los símbolos municipales reúnen la historia, el esfuerzo y la identidad del pueblo de Paz Castillo. En ellos se expresa la memoria de nuestros pueblos originarios, la gesta emancipadora y el trabajo cotidiano de nuestra gente.
+          </p>
+          <p>
+            Desde la <strong>Comisión Permanente de Educación y Cultura del Concejo Municipal de Paz Castillo</strong>, impulsamos la difusión de nuestros emblemas para fortalecer el sentido de pertenencia en las escuelas, comunidades e instituciones de Santa Lucía del Tuy.
+          </p>
+          <figure style="margin:10px 0; text-align:center;">
+            <img src="antano-1.jpg" alt="Foto histórica de Santa Lucía" onerror="tryNextExt(this, 'antano-1')" style="width:100%; border-radius:8px; border:1px solid #cbd5e1;">
+            <figcaption style="font-size:0.74rem; color:#4b5563; margin-top:4px;">Santa Lucía de Antaño — Fotografía histórica</figcaption>
+          </figure>
+        </div>
+        <div class="panel-footer">
+          <span>Solapa interior</span>
+          <span>2 / 6</span>
+        </div>
+      </section>
+
+      <!-- CARA 3: LA BANDERA -->
+      <section class="panel" data-face="interior" data-order-desktop="1" data-mobile-index="2">
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <span class="tag">Símbolo Municipal</span>
+          <h2>La Bandera Municipal</h2>
+          <div class="subtitle">Unidad y arraigo en los Valles del Tuy</div>
+
+          <div class="symbol-card">
+            <p>
+              Presentada y enarbolada oficialmente en <strong>enero de 2009</strong> en el marco de la conmemoración fundacional de Santa Lucía, la Bandera Municipal representa la unidad del pueblo luciteño y su historia cívica.
+            </p>
+          </div>
+
+          <img src="bandera.png" alt="Bandera Municipal" onerror="tryNextExt(this, 'bandera')" style="width:100%; border-radius:8px; margin:8px 0;">
+
+          <div class="symbol-card">
+            <ul class="symbol-list">
+              <li><strong>Franja Azul:</strong> Aguas de los ríos Guaire, Siquire y Soapire, fuentes vitales de nuestros orígenes.</li>
+              <li><strong>Franja Roja:</strong> Sangre del prócer Dr. Francisco Espejo (1814), los patriotas en Macuto (1821) y los indígenas Mariches y Quiriquires.</li>
+              <li><strong>Franja Blanca:</strong> Simboliza la "PAZ" y evoca al Tte. Cnel. Blas Juan Paz del Castillo.</li>
+              <li><strong>6 Estrellas y Blasón:</strong> Representan los 6 ejes territoriales del municipio y el pergamino con el Templo Parroquial, los campos y Santa Lucía V. y M.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span>Panel interior izquierdo</span>
+          <span>3 / 6</span>
+        </div>
+      </section>
+
+      <!-- CARA 4: EL ESCUDO -->
+      <section class="panel" data-face="interior" data-order-desktop="2" data-mobile-index="3">
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <span class="tag">Símbolo Municipal</span>
+          <h2>El Escudo Municipal</h2>
+          <div class="subtitle">Blasón de historia, raíces y trabajo</div>
+          <img src="escudo.png" alt="Escudo Municipal de Paz Castillo" onerror="tryNextExt(this, 'escudo')" style="width:168px; height:168px; object-fit:contain; margin:6px auto; display:block;">
+
+          <div class="symbol-card">
+            <p>
+              Creado tras conmemorarse los 390 años de la fundación de Santa Lucía, sintetiza los hitos y raíces esenciales del municipio:
+            </p>
+          </div>
+
+          <div class="symbol-card">
+            <ul class="symbol-list">
+              <li><strong>Batalla de Altos de Macuto (14 de junio de 1821):</strong> Gesta histórica librada al este de Santa Lucía diez días antes de Carabobo.</li>
+              <li><strong>Figuras históricas:</strong> Homenaje a referentes locales encabezados por el prócer <em>Dr. Francisco Silvestre Espejo Caamaño</em>, el Pbro. Marcos Reyes Cueto y el Padre Mariano Marianchich.</li>
+              <li><strong>Raíces y tradición:</strong> Tambores tuyeros, flechas indígenas, cacao, maíz, café y cañas de azúcar atadas por la cinta con fechas históricas.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span>Panel interior central</span>
+          <span>4 / 6</span>
+        </div>
+      </section>
+
+      <!-- CARA 5: EL HIMNO CON REPRODUCTOR -->
+      <section class="panel" data-face="interior" data-order-desktop="3" data-mobile-index="4">
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <span class="tag">Símbolo Municipal</span>
+          <h2>El Himno Municipal</h2>
+          <div class="subtitle">Canto a la historia y al gentilicio luciteño</div>
+
+          <ul class="symbol-list">
+            <li><strong>Letra:</strong> Roque Jacinto Romero Godoy</li>
+            <li><strong>Música:</strong> Juan Ramón Vidal Orta</li>
+            <li><strong>Oficialización:</strong> Acuerdo N.º 37 (13 de diciembre de 2013)</li>
+          </ul>
+
+          <!-- Reproductor de Audio -->
+          <div class="audio-card">
+            <div class="audio-header">
+              <span>🎵 Escuchar Himno Municipal</span>
+              <button type="button" id="btnAutoScrollHimno" onclick="toggleAutoScrollHimno()" style="border:1px solid #cbd5e1; background:#ffffff; color:#0f3d68; border-radius:6px; padding:2px 8px; font-size:0.7rem; font-weight:700; cursor:pointer;">
+                📖 Lectura: ON
+              </button>
+            </div>
+            <audio id="himnoAudio" controls preload="metadata">
+              <source src="himno-paz-castillo.mp3" type="audio/mpeg" />
+              Tu navegador no soporta la reproducción de audio.
+            </audio>
+          </div>
+
+          <div class="anthem-lyrics" id="himnoLyrics" title="Pasa el cursor para pausar la lectura automática">
+            <div class="himno-credits-track" id="himnoCreditsTrack">
+              <p><span class="estrofa-marcador">CORO:</span> En los tiempos remotos llegó / Al Cantón de Santa Lucía / El Padre Marcos Reyes Cueto / Quien fue el Fundador y guía. / Recordemos otros Luchadores / Y también a Blas Paz Castillo / Siendo ellos los protectores / De esta Gran Población.</p>
+              <p><span class="estrofa-marcador">I:</span> La entidad de esta población / Todo debemos recordar con amor / Al Padre Marcos Reyes Cueto / De este pueblo su gran fundador.</p>
+              <p><span class="estrofa-marcador">II:</span> Que viva este pueblo que luchó / Y que inspire el ejemplo y el valor / Que nuestro canto surja por siempre / Al fundador de esta población.</p>
+              <p><span class="estrofa-marcador">III:</span> Gloria al Dr. Francisco Espejo / Quien fue el Gran Jurisconsulto / Creó la constitución de Barcelona / Y por la Patria su vida le dio.</p>
+              <p><span class="estrofa-marcador">IV:</span> La gloria busquemos con amor / Y nuestro canto eleve por siempre / A estos hombres que lucharon con valor / Por la causa de esta población.</p>
+              <p><span class="estrofa-marcador">V:</span> Luciteño que viva por siempre / Este pueblo de Santa Lucía / Que nuestro canto surja vibrante / Y brillante como la luz del día <em>(Al Coro)</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <span>Panel interior derecho</span>
+          <span>5 / 6</span>
+        </div>
+      </section>
+
+      <!-- CARA 6: CONTRAPORTADA -->
+      <section class="panel back-panel" data-face="exterior" data-order-desktop="2" data-mobile-index="5">
+        <div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+          <span class="tag">Publicación Institucional</span>
+          <h2>Concejo Municipal de Paz Castillo</h2>
+          <div class="subtitle">Comisión Permanente de Educación y Cultura</div>
+
+          <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:10px auto 6px;">
+            <img class="concejal-photo"
+                 src="concejal.jpg"
+                 alt="Concejal Marcos Tulio Correa Barrios"
+                 data-titulo="Concejal Marcos Tulio Correa Barrios"
+                 data-resena="Presidente de la Comisión Permanente de Educación y Cultura del Concejo Municipal de Paz Castillo, Santa Lucía del Tuy."
+                 onclick="abrirFoto(this)"
+                 onerror="tryNextExt(this, 'concejal')"
+                 style="margin:0; width:126px; height:126px; border-width:4px; cursor:zoom-in; box-shadow:0 6px 16px rgba(15,61,104,0.22);">
+            <img class="concejo-logo-print"
+                 src="logo-concejo.png"
+                 alt="Logo Concejo Municipal de Paz Castillo"
+                 onerror="tryNextExt(this, 'logo-concejo')"
+                 style="width:124px; max-height:112px; object-fit:contain;">
+          </div>
+
+          <div class="lema-concejo-social">
+            «Somos un Concejo Social»
+          </div>
+
+          <div class="credit-box">
+            <p><strong>Presidente de la Comisión:</strong><br>Concejal Marcos Tulio Correa Barrios</p>
+            <p><strong>Jurisdicción:</strong><br>Santa Lucía del Tuy, Municipio Paz Castillo, Estado Bolivariano de Miranda</p>
+            <p style="margin-bottom:0;"><strong>Edición:</strong><br>Material divulgativo cultural y educativo • 2026</p>
+          </div>
+
+          <div class="motto">
+            «Conocer nuestra historia es fortalecer nuestra identidad»
+          </div>
+
+          <div class="history-grid-box">
+            <div class="history-grid-title">
+              Santa Lucía de Antaño • Toca una foto para ampliar
+            </div>
+            <div class="history-grid">
+              <img class="history-thumb" src="antano-1.jpg"
+                   alt="Vista Aérea de Santa Lucía (1953)"
+                   data-titulo="Vista Aérea de Santa Lucía (1953)"
+                   data-resena="Panorámica histórica que permite apreciar la traza del pueblo, sus calles y el valle circundante."
+                   onclick="abrirFoto(this)"
+                   onerror="tryNextExt(this, 'antano-1')">
+
+              <img class="history-thumb" src="antano-2.jpg"
+                   alt="Estación del ferrocarril — otra vista"
+                   data-titulo="Estación del Ferrocarril (Vista Complementaria)"
+                   data-resena="Otra perspectiva de época que documenta la infraestructura ferroviaria y el entorno urbano luciteño."
+                   onclick="abrirFoto(this)"
+                   onerror="tryNextExt(this, 'antano-2')">
+
+              <img class="history-thumb" src="antano-3.jpg"
+                   alt="Estación del ferrocarril de Santa Lucía"
+                   data-titulo="Estación del Ferrocarril de Santa Lucía"
+                   data-resena="Perspectiva de época que documenta la infraestructura ferroviaria y el movimiento en Santa Lucía."
+                   onclick="abrirFoto(this)"
+                   onerror="tryNextExt(this, 'antano-3')">
+
+              <img class="history-thumb" src="antano-4.jpg"
+                   alt="Ruta del Ferrocarril Central de Venezuela"
+                   data-titulo="Ruta del Ferrocarril Central de Venezuela"
+                   data-resena="Testimonio visual del trazado ferroviario que conectó los Valles del Tuy con el centro del país."
+                   onclick="abrirFoto(this)"
+                   onerror="tryNextExt(this, 'antano-4')">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <span>Contraportada</span>
+          <span>6 / 6</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Navegación móvil -->
+  <nav class="mobile-nav">
+    <button class="btn" onclick="changeSlide(-1)">◀ Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn active" onclick="changeSlide(1)">Siguiente ▶</button>
+  </nav>
+
+  <!-- Ventana emergente para ampliar fotos históricas y retrato -->
+  <div class="photo-modal hidden" id="photoModal" onclick="cerrarFotoFondo(event)">
+    <div class="photo-modal-card">
+      <img id="modalImg" src="" alt="">
+      <div class="photo-modal-body">
+        <div class="photo-modal-title" id="modalTitle"></div>
+        <div class="photo-modal-text" id="modalDesc"></div>
+        <button class="photo-modal-close" type="button" onclick="cerrarFoto()">Cerrar vista</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function tryNextExt(img, baseName) {
+      const exts = ['jpg', 'jpeg', 'png', 'webp', 'jfif'];
+      const step = parseInt(img.dataset.extStep || '0', 10);
+      if (step < exts.length) {
+        img.dataset.extStep = String(step + 1);
+        img.src = `${baseName}.${exts[step]}`;
+      } else {
+        img.onerror = null;
+      }
+    }
+
+    const panels = Array.from(document.querySelectorAll('#sheet .panel'));
+    const sheet = document.getElementById('sheet');
+    const closedWrapper = document.getElementById('closedWrapper');
+    const dotsContainer = document.getElementById('dots');
+    let currentView = 'closed';
+    let mobileIndex = 0;
+
+    function updateButtons() {
+      document.getElementById('btnClosed').classList.toggle('active', currentView === 'closed');
+      document.getElementById('btnInterior').classList.toggle('active', currentView === 'interior');
+      document.getElementById('btnExterior').classList.toggle('active', currentView === 'exterior');
+    }
+
+    function setView(view) {
+      currentView = view;
+      updateButtons();
+
+      if (window.innerWidth <= 880) {
+        closedWrapper.classList.add('hidden');
+        sheet.classList.remove('hidden');
+        panels.sort((a, b) => a.dataset.mobileIndex - b.dataset.mobileIndex)
+              .forEach(p => {
+                p.style.display = '';
+                sheet.appendChild(p);
+              });
+        updateMobileSlide();
+        return;
+      }
+
+      if (view === 'closed') {
+        closedWrapper.classList.remove('hidden');
+        sheet.classList.add('hidden');
+        return;
+      }
+
+      closedWrapper.classList.add('hidden');
+      sheet.classList.remove('hidden');
+
+      sheet.style.animation = 'none';
+      sheet.offsetHeight;
+      sheet.style.animation = null;
+
+      const visible = panels
+        .filter(p => p.dataset.face === view)
+        .sort((a, b) => a.dataset.orderDesktop - b.dataset.orderDesktop);
+
+      panels.forEach(p => p.style.display = 'none');
+      visible.forEach(p => {
+        p.style.display = 'flex';
+        sheet.appendChild(p);
+      });
+    }
+
+    function printBrochure() {
+      const stage = document.querySelector('.stage');
+      const oldContainer = document.getElementById('printContainer');
+      if (oldContainer) oldContainer.remove();
+
+      const printContainer = document.createElement('div');
+      printContainer.id = 'printContainer';
+
+      function buildPrintFace(faceName) {
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'trifold-sheet print-page';
+        const facePanels = panels
+          .filter(p => p.dataset.face === faceName)
+          .sort((a, b) => Number(a.dataset.orderDesktop) - Number(b.dataset.orderDesktop));
+
+        facePanels.forEach(p => {
+          const clone = p.cloneNode(true);
+          clone.classList.remove('hidden', 'mobile-active');
+          clone.style.display = 'flex';
+
+          const trackClone = clone.querySelector('#himnoCreditsTrack');
+          if (trackClone) {
+            trackClone.style.transform = 'none';
+            trackClone.style.paddingTop = '0';
+            trackClone.style.paddingBottom = '0';
+          }
+
+          const lyricsClone = clone.querySelector('#himnoLyrics');
+          if (lyricsClone) {
+            lyricsClone.style.height = 'auto';
+            lyricsClone.style.maxHeight = 'none';
+            lyricsClone.style.overflow = 'visible';
+            lyricsClone.style.webkitMaskImage = 'none';
+            lyricsClone.style.maskImage = 'none';
+          }
+
+          const historyTitleClone = clone.querySelector('.history-grid-title');
+          if (historyTitleClone) {
+            historyTitleClone.textContent = 'Santa Lucía de Antaño • Memoria Fotográfica';
+          }
+
+          const thumbsClone = clone.querySelectorAll('.history-thumb');
+          thumbsClone.forEach(img => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'print-photo-item';
+
+            const caption = document.createElement('div');
+            caption.className = 'print-photo-caption';
+            caption.textContent = img.dataset.titulo || img.alt || 'Fotografía histórica';
+
+            img.parentNode.insertBefore(wrapper, img);
+            wrapper.appendChild(img);
+            wrapper.appendChild(caption);
+          });
+
+          pageDiv.appendChild(clone);
+        });
+        return pageDiv;
+      }
+
+      printContainer.appendChild(buildPrintFace('interior'));
+      printContainer.appendChild(buildPrintFace('exterior'));
+      stage.appendChild(printContainer);
+
+      const cleanup = () => {
+        const temp = document.getElementById('printContainer');
+        if (temp) temp.remove();
+      };
+
+      window.addEventListener('afterprint', cleanup, { once: true });
+      setTimeout(() => window.print(), 150);
+    }
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      panels.forEach((_, idx) => {
+        const d = document.createElement('span');
+        d.className = 'dot' + (idx === mobileIndex ? ' active' : '');
+        d.onclick = () => { mobileIndex = idx; updateMobileSlide(); };
+        dotsContainer.appendChild(d);
+      });
+    }
+
+    function updateMobileSlide() {
+      panels.forEach((p, idx) => {
+        p.classList.toggle('mobile-active', idx === mobileIndex);
+      });
+      buildDots();
+    }
+
+    function changeSlide(step) {
+      mobileIndex = (mobileIndex + step + panels.length) % panels.length;
+      updateMobileSlide();
+    }
+
+    let touchStartX = 0;
+    sheet.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
+    sheet.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        changeSlide(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => setView(currentView));
+    setView('closed');
+
+    const photoModal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    function abrirFoto(imgElement) {
+      modalImg.src = imgElement.currentSrc || imgElement.src;
+      modalImg.alt = imgElement.alt || 'Fotografía histórica';
+      modalTitle.textContent = imgElement.dataset.titulo || 'Fotografía histórica';
+      modalDesc.textContent = imgElement.dataset.resena || 'Memoria gráfica de Santa Lucía del Tuy.';
+      photoModal.classList.remove('hidden');
+    }
+
+    function cerrarFoto() {
+      photoModal.classList.add('hidden');
+      modalImg.src = '';
+    }
+
+    function cerrarFotoFondo(event) {
+      if (event.target === photoModal) {
+        cerrarFoto();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !photoModal.classList.contains('hidden')) {
+        cerrarFoto();
+      }
+    });
+
+    // Desplazamiento tipo créditos de película sincronizado con el Himno Municipal
+    const himnoAudio = document.getElementById('himnoAudio');
+    const himnoLyrics = document.getElementById('himnoLyrics');
+    const himnoCreditsTrack = document.getElementById('himnoCreditsTrack');
+    const btnAutoScrollHimno = document.getElementById('btnAutoScrollHimno');
+
+    let lecturaActiva = true;
+    let pausaPorCursor = false;
+    let rafCreditos = null;
+    const INICIO_CANTO_SEG = 23;
+
+    function actualizarBotonLectura() {
+      if (!btnAutoScrollHimno) return;
+      btnAutoScrollHimno.textContent = lecturaActiva ? '📖 Lectura: ON' : '📖 Lectura: OFF';
+      btnAutoScrollHimno.style.background = lecturaActiva ? '#ffffff' : '#e2e8f0';
+      btnAutoScrollHimno.style.color = lecturaActiva ? '#0f3d68' : '#475569';
+    }
+
+    function aplicarPosicionCreditos() {
+      if (!himnoAudio || !himnoLyrics || !himnoCreditsTrack) return;
+
+      const altoContenedor = himnoLyrics.clientHeight;
+      const altoPista = himnoCreditsTrack.scrollHeight;
+      const recorridoTotal = altoContenedor + altoPista;
+
+      if (!lecturaActiva) {
+        himnoCreditsTrack.style.transform = 'translateY(0px)';
+        return;
+      }
+
+      const duracionTotal = (himnoAudio.duration && isFinite(himnoAudio.duration) && himnoAudio.duration > INICIO_CANTO_SEG)
+        ? himnoAudio.duration
+        : 215;
+
+      const tiempoActual = himnoAudio.currentTime || 0;
+      let progreso = 0;
+
+      if (tiempoActual > INICIO_CANTO_SEG) {
+        const duracionCanto = Math.max(10, duracionTotal - INICIO_CANTO_SEG);
+        progreso = Math.min(1, (tiempoActual - INICIO_CANTO_SEG) / duracionCanto);
+      }
+
+      const posicionY = altoContenedor - progreso * recorridoTotal;
+      himnoCreditsTrack.style.transform = `translateY(${posicionY.toFixed(2)}px)`;
+    }
+
+    function cicloCreditos() {
+      if (!himnoAudio || himnoAudio.paused || himnoAudio.ended || !lecturaActiva || pausaPorCursor) {
+        rafCreditos = null;
+        return;
+      }
+      aplicarPosicionCreditos();
+      rafCreditos = requestAnimationFrame(cicloCreditos);
+    }
+
+    function iniciarCreditos() {
+      if (!lecturaActiva || pausaPorCursor) return;
+      if (rafCreditos) cancelAnimationFrame(rafCreditos);
+      rafCreditos = requestAnimationFrame(cicloCreditos);
+    }
+
+    function detenerCreditos() {
+      if (rafCreditos) {
+        cancelAnimationFrame(rafCreditos);
+        rafCreditos = null;
+      }
+    }
+
+    function toggleAutoScrollHimno() {
+      lecturaActiva = !lecturaActiva;
+      actualizarBotonLectura();
+      if (lecturaActiva) {
+        aplicarPosicionCreditos();
+        if (himnoAudio && !himnoAudio.paused && !himnoAudio.ended) {
+          iniciarCreditos();
+        }
+      } else {
+        detenerCreditos();
+        if (himnoCreditsTrack) {
+          himnoCreditsTrack.style.transform = 'translateY(0px)';
+        }
+      }
+    }
+
+    if (himnoAudio && himnoLyrics && himnoCreditsTrack) {
+      actualizarBotonLectura();
+      aplicarPosicionCreditos();
+
+      himnoAudio.addEventListener('loadedmetadata', aplicarPosicionCreditos);
+      himnoAudio.addEventListener('play', iniciarCreditos);
+      himnoAudio.addEventListener('timeupdate', aplicarPosicionCreditos);
+      himnoAudio.addEventListener('seeked', aplicarPosicionCreditos);
+      himnoAudio.addEventListener('pause', detenerCreditos);
+      himnoAudio.addEventListener('ended', () => {
+        detenerCreditos();
+        if (lecturaActiva) {
+          const posicionFinal = -himnoCreditsTrack.scrollHeight;
+          himnoCreditsTrack.style.transform = `translateY(${posicionFinal}px)`;
+        }
+      });
+
+      himnoLyrics.addEventListener('mouseenter', () => {
+        pausaPorCursor = true;
+        detenerCreditos();
+      });
+
+      himnoLyrics.addEventListener('mouseleave', () => {
+        pausaPorCursor = false;
+        if (lecturaActiva && !himnoAudio.paused && !himnoAudio.ended) {
+          iniciarCreditos();
+        }
+      });
+
+      himnoLyrics.addEventListener('touchstart', () => {
+        pausaPorCursor = true;
+        detenerCreditos();
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
